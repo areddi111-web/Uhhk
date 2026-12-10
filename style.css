@@ -1,0 +1,23 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #090d18; color: #f5f7ff; font-family: system-ui, sans-serif; touch-action: none; }
+#game-root { position: fixed; inset: 0; overflow: hidden; }
+canvas#tracking-canvas { display: none; }
+#camera { display: none; }
+canvas#game-canvas { display: block; width: 100%; height: 100%; }
+.status { position: absolute; z-index: 5; top: 12px; left: 12px; padding: 8px 12px; border-radius: 12px; background: #101a2bd9; border: 1px solid #ffffff20; font-size: 12px; pointer-events: none; }
+.panel { position: absolute; z-index: 10; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 24px; background: radial-gradient(circle at 50% 35%, #24365b 0, #10182a 40%, #090d18 78%); }
+.panel h1 { margin: 0 0 10px; font-size: clamp(30px, 8vw, 54px); letter-spacing: 2px; }
+.panel h1 span { color: #60e5ff; }
+.panel p { color: #bdc9e3; max-width: 460px; }
+button { border: 0; border-radius: 12px; padding: 12px 16px; background: #54d9f4; color: #07121d; font-weight: 800; font-size: 14px; }
+button:active { transform: scale(.97); }
+.hint { font-size: 12px; opacity: .75; }
+.hud { position: absolute; z-index: 6; top: 10px; right: 10px; left: 10px; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; pointer-events: none; }
+.hud > * { pointer-events: auto; }
+.hud-left { display: flex; flex-direction: column; gap: 5px; padding: 9px 12px; border-radius: 12px; background: #101a2bd9; font-size: 12px; }
+.hud-right { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+.hud-right button { padding: 9px 11px; font-size: 12px; }
+.hidden { display: none !important; }
+.error { position: absolute; z-index: 20; left: 12px; right: 12px; bottom: 16px; padding: 14px; background: #401b25f2; border: 1px solid #ff718a; border-radius: 12px; color: white; font-size: 13px; }
+#crosshair { position: absolute; z-index: 4; left: 50%; top: 50%; width: 5px; height: 5px; border-radius: 50%; background: #ffffffaa; pointer-events: none; }
+@media (max-width: 560px) { .hud { flex-direction: column; } .hud-right { justify-content: flex-start; } }

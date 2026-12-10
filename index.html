@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <meta name="theme-color" content="#090d18" />
+  <title>Mobile Hand Physics VR</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "cannon-es": "https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/cannon-es.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <main id="game-root">
+    <div id="status" class="status">พร้อมเริ่มเกม</div>
+    <div id="crosshair" aria-hidden="true"></div>
+    <section id="menu" class="panel">
+      <h1>HAND PHYSICS <span>VR</span></h1>
+      <p>ทดลองจับ หยิบ วาง และโยนวัตถุด้วยมือจริง</p>
+      <button id="start-button">เปิดกล้องและเริ่มเกม</button>
+      <p class="hint">อนุญาตให้ใช้กล้องหลังเมื่อเบราว์เซอร์ถาม</p>
+      <p class="hint">แนะนำให้ทดสอบบนจอปกติก่อนใส่แว่น VR</p>
+    </section>
+    <section id="hud" class="hud hidden">
+      <div class="hud-left">
+        <span id="hand-state">ยังไม่พบมือ</span>
+        <span id="object-count">วัตถุ: 0</span>
+      </div>
+      <div class="hud-right">
+        <button id="spawn-button">+ สร้างลูกบอล</button>
+        <button id="reset-button">รีเซ็ต</button>
+        <button id="vr-button">VR: แบ่งจอ</button>
+      </div>
+    </section>
+    <video id="camera" playsinline muted></video>
+    <canvas id="tracking-canvas"></canvas>
+    <div id="error" class="error hidden"></div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
